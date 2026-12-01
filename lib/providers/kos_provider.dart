@@ -41,18 +41,21 @@ class KosProvider extends ChangeNotifier {
 
     try {
       _kosList = await _repository.fetchPublicKos();
-    } on SocketException {
-      _errorMessage =
-          'Gagal terhubung ke server. Periksa koneksi internet Anda lalu coba lagi.';
-    } on TimeoutException {
-      _errorMessage =
-          'Koneksi ke server habis waktu. Periksa koneksi internet Anda lalu coba lagi.';
-    } on PostgrestException {
-      _errorMessage =
-          'Gagal memuat data kos dari server. Silakan coba lagi.';
-    } catch (_) {
-      _errorMessage =
-          'Gagal memuat data kos. Periksa koneksi internet Anda lalu coba lagi.';
+    } on SocketException catch (e) {
+      debugPrint('SOCKET ERROR: $e');
+      _errorMessage = 'Gagal terhubung ke server. Periksa koneksi internet Anda lalu coba lagi.';
+    } on TimeoutException catch (e) {
+      debugPrint('TIMEOUT ERROR: $e');
+      _errorMessage = 'Koneksi ke server habis waktu. Periksa koneksi internet Anda lalu coba lagi.';
+    } on PostgrestException catch (e) {
+      debugPrint(
+        'POSTGREST ERROR: message=${e.message}, code=${e.code}, details=${e.details}, hint=${e.hint}',
+      );
+      _errorMessage = 'Gagal memuat data kos dari server. Silakan coba lagi.';
+    } catch (e, stackTrace) {
+      debugPrint('UNKNOWN ERROR: $e');
+      debugPrint('STACK TRACE: $stackTrace');
+      _errorMessage = 'Gagal memuat data kos. Periksa koneksi internet Anda lalu coba lagi.';
     } finally {
       _isLoading = false;
       notifyListeners();

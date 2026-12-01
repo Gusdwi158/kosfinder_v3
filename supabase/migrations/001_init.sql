@@ -76,3 +76,7 @@ on public.kos
 for delete
 to authenticated
 using (auth.uid() = owner_id);
+
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON TABLE public.kos TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON TABLE public.kos TO authenticated;
