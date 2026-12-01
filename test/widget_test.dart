@@ -1,30 +1,59 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:kosfinder/core/config/supabase_config.dart';
 import 'package:kosfinder/main.dart';
+import 'package:kosfinder/screens/about_screen.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('SupabaseConfig', () {
+    test('returns false when URL or anon key is empty', () {
+      expect(
+        SupabaseConfig.isConfigured(supabaseUrl: '', supabaseAnonKey: ''),
+        isFalse,
+      );
+      expect(
+        SupabaseConfig.isConfigured(
+          supabaseUrl: 'https://contoh-project.supabase.co',
+          supabaseAnonKey: '   ',
+        ),
+        isFalse,
+      );
+      expect(
+        SupabaseConfig.isConfigured(
+          supabaseUrl: '',
+          supabaseAnonKey: 'contoh-anon-key-palsu',
+        ),
+        isFalse,
+      );
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    test('returns true when both URL and anon key are provided', () {
+      expect(
+        SupabaseConfig.isConfigured(
+          supabaseUrl: 'https://contoh-project.supabase.co',
+          supabaseAnonKey: 'contoh-anon-key-palsu',
+        ),
+        isTrue,
+      );
+    });
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('HomeScreen displays title and navigates to AboutScreen', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const KosFinderApp());
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('KosFinder'), findsOneWidget);
+    expect(find.byIcon(Icons.info_outline), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.info_outline));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AboutScreen), findsOneWidget);
+    expect(find.text('Tentang Aplikasi'), findsOneWidget);
+    expect(
+      find.text('2415051076 - I Kadek Agus Dwi Adnyana'),
+      findsOneWidget,
+    );
   });
 }

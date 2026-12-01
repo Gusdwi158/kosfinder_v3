@@ -15,3 +15,12 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+## Cara menjalankan
+
+Jalankan aplikasi dengan menyertakan `--dart-define` untuk `SUPABASE_URL` dan `SUPABASE_ANON_KEY` (jangan menulis kredensial langsung di kode):
+
+```bash
+flutter run --dart-define=SUPABASE_URL=https://contoh-project.supabase.co --dart-define=SUPABASE_ANON_KEY=contoh-anon-key-palsu
+```
+
