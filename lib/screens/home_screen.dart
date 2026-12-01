@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../providers/kos_provider.dart';
 import '../widgets/kos_card.dart';
 import 'about_screen.dart';
+import 'kos_detail_screen.dart';
 
 /// Beranda pencari kos yang menampilkan daftar kos publik tanpa login.
 class HomeScreen extends StatefulWidget {
@@ -76,7 +77,16 @@ class _HomeScreenState extends State<HomeScreen> {
               itemCount: provider.kosList.length,
               itemBuilder: (context, index) {
                 final kos = provider.kosList[index];
-                return KosCard(kos: kos);
+                return KosCard(
+                  kos: kos,
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => KosDetailScreen(kos: kos),
+                      ),
+                    );
+                  },
+                );
               },
             ),
           );
